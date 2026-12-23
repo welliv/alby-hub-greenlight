@@ -1,4 +1,5 @@
 data/
+src/
 *.log
 *.db
 *.db-journal
