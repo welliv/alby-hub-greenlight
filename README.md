@@ -2,7 +2,7 @@
 
 **Alby Hub with an experimental [Blockstream Greenlight](https://blockstream.com/lightning/greenlight) backend.** The Core Lightning node runs on Blockstream's infrastructure, while the signer and the spending keys stay on your own Hub.
 
-This is a test build for invited testers. The code is in draft PR [getAlby/hub#2788](https://github.com/getAlby/hub/pull/2788), branch [`clean/greenlight`](https://github.com/welliv/hub/tree/clean/greenlight) of welliv/hub, commit [`763a9ed`](https://github.com/welliv/hub/commit/763a9ed6d9b184197758b985edc4c12d91799e9e), based on Alby Hub v1.24.11. This repo holds the ready-to-run Linux binaries, the Greenlight developer certificate, and this guide.
+This is a test build for invited testers. The code is in draft PR [getAlby/hub#2788](https://github.com/getAlby/hub/pull/2788), branch [`clean/greenlight`](https://github.com/welliv/hub/tree/clean/greenlight) of welliv/hub, based on Alby Hub v1.24.11. The binary in `bin/` is built from the latest commit on that branch. This repo holds the ready-to-run Linux binaries, the Greenlight developer certificate, and this guide.
 
 > Experimental software. It has been tested on mainnet with real funds, but start with small amounts.
 >
@@ -74,21 +74,10 @@ More detail on the design is in the [project document](https://github.com/welliv
 
 ## Build from source
 
-```sh
-git clone --branch clean/greenlight https://github.com/welliv/hub.git
-cd hub
-( cd frontend && yarn install --ignore-scripts && yarn build:http )
-go build -tags netgo -ldflags "-X 'github.com/getAlby/hub/version.Tag=v1.24.11-greenlight.rc5'" -o alby-hub cmd/http/main.go
-```
+`scripts/build.sh` rebuilds `bin/alby-hub` from the latest commit on `clean/greenlight` and updates `SHA256SUMS`. To build a specific commit instead, run `COMMIT=<sha> scripts/build.sh`. It needs Go, Node with yarn, gcc, and git.
 
 The Hub needs `libldk_node.so` at runtime. If it is not found, set `LD_LIBRARY_PATH` to the folder that contains it (`bin/` in this repo).
 
 ## Checksums
 
-```
-6e971eacd933426c5c545e5a2ac4bd025138b230e80982092a830c25e8b25fcd  bin/alby-hub
-a0609c34b03c04ca0308625d4dd779a100fe41d26dd2c2ae9eba9f12309ed6fb  bin/glcli
-eaead843661ca5fca9829f05a0696d836c22927c05dcc2dc0def1507b0f99307  bin/libldk_node.so
-b7ddc8c53e15029e5b91a31af0f64432d22742ddf0c4689c15f966dde8ae49c1  secrets/client.crt
-8c287987a06ac33f76fd3fbc297422ec74bb5be6f4facae8855fd0ccb5ddc352  secrets/client-key.pem
-```
+`SHA256SUMS` lists the checksums of every file in `bin/` and `secrets/`. `scripts/run.sh` checks them before starting the Hub.

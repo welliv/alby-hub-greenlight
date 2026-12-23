@@ -1,17 +1,19 @@
 #!/bin/sh
-# Rebuild bin/alby-hub from source (welliv/hub, branch clean/greenlight, commit 763a9ed).
+# Rebuild bin/alby-hub from the latest commit on welliv/hub, branch clean/greenlight.
+# Set COMMIT=<sha> to build a specific commit instead.
 # Needs Go, Node with yarn, gcc, and git.
 set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 SRC="${SRC:-$ROOT/src/hub}"
-COMMIT=763a9ed6d9b184197758b985edc4c12d91799e9e
+COMMIT="${COMMIT:-}"
 TAG="${TAG:-v1.24.11-greenlight.rc5}"
 
 if [ ! -d "$SRC/.git" ]; then
   git clone --branch clean/greenlight https://github.com/welliv/hub.git "$SRC"
 fi
 git -C "$SRC" fetch origin clean/greenlight
+[ -n "$COMMIT" ] || COMMIT=$(git -C "$SRC" rev-parse origin/clean/greenlight)
 git -C "$SRC" checkout --detach "$COMMIT"
 
 ( cd "$SRC/frontend" && yarn install --ignore-scripts --network-timeout 300000 && yarn build:http )
