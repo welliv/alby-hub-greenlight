@@ -5,8 +5,6 @@
 This is a test build for invited testers. The code is in draft PR [getAlby/hub#2788](https://github.com/getAlby/hub/pull/2788), branch [`clean/greenlight`](https://github.com/welliv/hub/tree/clean/greenlight) of welliv/hub, based on Alby Hub v1.24.11. The binary in `bin/` is built from the latest commit on that branch. This repo holds the ready-to-run Linux binaries, the Greenlight developer certificate, and this guide.
 
 > Experimental software. It has been tested on mainnet with real funds, but start with small amounts.
->
-> This repo is private and includes a Greenlight developer certificate. Please don't share the repo or the files in `secrets/` with anyone else.
 
 ## Who it's for
 
