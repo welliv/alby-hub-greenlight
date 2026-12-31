@@ -24,7 +24,9 @@ cd alby-hub-greenlight
 sh scripts/run.sh
 ```
 
-`scripts/run.sh` checks the files against `SHA256SUMS`, turns the Greenlight backend on (`GREENLIGHT_ENABLED=true`), points it at the included certificate and `glcli`, and starts the Hub in the background on port 8080 (mainnet by default). If something already answers on that port, it does nothing.
+At start, choose `testnet` (default; an existing wallet keeps its network as the default) or `mainnet`, or skip the prompt with `NETWORK=testnet` or `NETWORK=mainnet`; data is stored in `./data/testnet` or `./data/mainnet`, and existing wallets in `./data` keep their original folder.
+
+`scripts/run.sh` checks the files against `SHA256SUMS`, turns the Greenlight backend on (`GREENLIGHT_ENABLED=true`), points it at the included certificate and `glcli`, and starts the Hub in the background on port 8080. If something already answers on that port, it does nothing.
 
 Then open <http://localhost:8080> and create the wallet:
 
@@ -36,9 +38,9 @@ Then open <http://localhost:8080> and create the wallet:
 
 To restore an existing wallet, choose **Import Existing Recovery Phrase** instead and enter the same 12 words.
 
-**Where data goes:** `./data` inside the cloned folder (wallet database, Greenlight signer data, and `hub.log`). To stop the Hub: `kill $(cat data/hub.pid)`.
+**Where data goes:** `./data/testnet` or `./data/mainnet` inside the cloned folder (wallet database, Greenlight signer data, and `hub.log`). To stop the Hub: `kill $(cat data/testnet/hub.pid)` (or `data/mainnet/hub.pid`).
 
-**Optional settings:** `PORT` (default `8080`), `WORK_DIR` (default `./data`), `NETWORK` (default `bitcoin`). To use your own developer certificate instead of the included one, set `GL_NOBODY_CRT` and `GL_NOBODY_KEY` to the paths of your `client.crt` and `client-key.pem`. The Hub listens on all network interfaces, so keep it on your own machine or behind a firewall.
+**Optional settings:** `PORT` (default `8080`), `WORK_DIR` (default `./data/<network>`), `NETWORK` (`testnet` or `mainnet`, asked at start). To use your own developer certificate instead of the included one, set `GL_NOBODY_CRT` and `GL_NOBODY_KEY` to the paths of your `client.crt` and `client-key.pem`. The Hub listens on all network interfaces, so keep it on your own machine or behind a firewall.
 
 ## What to test
 

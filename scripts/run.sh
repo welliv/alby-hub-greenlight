@@ -25,9 +25,52 @@ cd "$ROOT"
 sha256sum -c SHA256SUMS
 
 export LD_LIBRARY_PATH="$ROOT/bin${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export WORK_DIR="${WORK_DIR:-$ROOT/data}"
+legacy=
+if [ -f "$ROOT/data/nwc.db" ] || [ -f "$ROOT/data/hub.pid" ] || [ -f "$ROOT/data/hub.log" ] || [ -d "$ROOT/data/greenlight" ]; then
+  legacy=mainnet
+  if [ -f "$ROOT/data/greenlight/backup.json" ] && grep -Eq '"network"[[:space:]]*:[[:space:]]*"testnet3?"' "$ROOT/data/greenlight/backup.json"; then
+    legacy=testnet
+  fi
+fi
+default=${legacy:-testnet}
+if [ -n "${NETWORK:-}" ]; then
+  choice=$NETWORK
+else
+  printf 'Network? [testnet/mainnet] (default: %s) ' "$default"
+  choice=
+  IFS= read -r choice || true
+  choice=${choice:-$default}
+fi
+case "$choice" in
+  testnet|testnet3)
+    dir=testnet
+    export NETWORK=testnet
+    export MEMPOOL_API="${MEMPOOL_API:-https://mempool.space/testnet/api}"
+    export ESPLORA_SERVER="${ESPLORA_SERVER:-https://mempool.space/testnet/api}"
+    ;;
+  mainnet|bitcoin)
+    dir=mainnet
+    export NETWORK=bitcoin
+    ;;
+  *)
+    echo "invalid network: $choice (use testnet or mainnet)" >&2
+    exit 1
+    ;;
+esac
+
+if [ -z "${WORK_DIR:-}" ]; then
+  WORK_DIR="$ROOT/data/$dir"
+  if [ -n "$legacy" ]; then
+    if [ "$legacy" = "$dir" ]; then
+      WORK_DIR="$ROOT/data"
+      echo "Using existing $legacy data in $ROOT/data"
+    else
+      echo "Existing data remains in $ROOT/data (previous network: $legacy); $dir uses $WORK_DIR. Set WORK_DIR=$ROOT/data to open the old data with this network." >&2
+    fi
+  fi
+fi
+export WORK_DIR
 export PORT
-export NETWORK="${NETWORK:-bitcoin}"
 export LOG_TO_FILE="${LOG_TO_FILE:-true}"
 export GREENLIGHT_ENABLED=true
 export GREENLIGHT_GLCLI_PATH="$ROOT/bin/glcli"
