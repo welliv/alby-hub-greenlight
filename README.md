@@ -1,4 +1,4 @@
-# Alby Hub with Greenlight: Greenlight Release Candidate 5
+# Alby Hub with Greenlight: Greenlight Release Candidate 6
 
 **Alby Hub with an experimental [Blockstream Greenlight](https://blockstream.com/lightning/greenlight) backend.** The Core Lightning node runs on Blockstream's infrastructure, while the signer and the spending keys stay on your own Hub.
 

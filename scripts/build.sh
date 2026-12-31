@@ -7,7 +7,7 @@ set -eu
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 SRC="${SRC:-$ROOT/src/hub}"
 COMMIT="${COMMIT:-}"
-TAG="${TAG:-v1.24.11-greenlight.rc5}"
+TAG="${TAG:-v1.24.11-greenlight.rc6}"
 
 if [ ! -d "$SRC/.git" ]; then
   git clone --branch clean/greenlight https://github.com/welliv/hub.git "$SRC"
